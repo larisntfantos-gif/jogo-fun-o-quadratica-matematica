@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Função Quadrática</title>
+<style>
+body{font-family:Arial;background:#eef2f7;padding:20px}
+.container{max-width:800px;margin:auto;background:#fff;padding:20px;border-radius:15px}
+button{display:block;width:100%;padding:12px;margin:8px 0;border-radius:10px;border:2px solid #ccc;cursor:pointer}
+.correct{background:#4CAF50;color:#fff}.wrong{background:#f44336;color:#fff}
+#bar{height:20px;background:#ddd;border-radius:10px}#progress{height:100%;width:0;background:#6a0dad;border-radius:10px}
+canvas{border:1px solid #ccc;display:none;margin:auto}
+</style></head><body><div class="container">
+<h1>Quiz de Função Quadrática</h1>
+<p id="status"></p><div id="bar"><div id="progress"></div></div>
+<h2 id="q"></h2><canvas id="graph" width="300" height="200"></canvas>
+<div id="answers"></div><div id="end" style="display:none"><h2 id="final"></h2><button onclick="start()">Jogar Novamente</button></div>
+</div>
+<script>
+const qs=[
+{n:'Fácil',q:'Qual é o grau da função quadrática?',a:['1','2'],c:1},
+{n:'Fácil',q:'Observe o gráfico. A parábola abre para:',a:['Baixo','Cima'],c:1,g:'up'},
+{n:'Fácil',q:'Quantas raízes reais uma função quadrática pode ter no máximo?',a:['4','2'],c:1},
+{n:'Fácil',q:'Observe o gráfico. A parábola possui valor:',a:['Mínimo','Máximo'],c:0,g:'up'},
+{n:'Fácil',q:'Forma geral:',a:['ax+b','ax²+bx+c'],c:1},
+{n:'Médio',q:'Raízes de x²−5x+6=0',a:['1 e 6','2 e 3','0 e 6','-2 e -3'],c:1},
+{n:'Médio',q:'Observe o gráfico. A parábola possui:',a:['Valor máximo','Valor mínimo','Sem raízes','Δ negativo'],c:0,g:'down'},
+{n:'Médio',q:'Δ de x²−4x+3',a:['1','4','8','16'],c:0},
+{n:'Médio',q:'Observe o gráfico. A parábola abre para:',a:['Baixo','Cima','Lado','Não abre'],c:0,g:'down'},
+{n:'Médio',q:'Se Δ<0 possui:',a:['Uma raiz','Nenhuma raiz real','Duas reais','Três raízes'],c:1},
+{n:'Difícil',q:'Vértice de y=x²−6x+5',a:['(3,4)','(2,-4)','(3,-4)','(2,4)'],c:2},
+{n:'Difícil',q:'Raízes de x²−7x+12=0',a:['2 e 6','3 e 4','1 e 12','-3 e -4'],c:1},
+{n:'Difícil',q:'Observe o gráfico. A parábola apresenta:',a:['Valor máximo','Sem vértice','Valor mínimo','Sem raízes'],c:2,g:'up'},
+{n:'Difícil',q:'Eixo de simetria de y=x²−8x+7',a:['x=8','x=4','x=2','x=7'],c:1},
+{n:'Difícil',q:'Vértice de y=-x²+4x−3',a:['(2,-1)','(1,2)','(-2,1)','(2,1)'],c:3}
+];
+let i=0,p=0;
+function draw(t){let c=graph,ctx=c.getContext('2d');c.style.display='block';ctx.clearRect(0,0,300,200);ctx.beginPath();ctx.moveTo(150,0);ctx.lineTo(150,200);ctx.moveTo(0,100);ctx.lineTo(300,100);ctx.stroke();ctx.beginPath();for(let x=-70;x<=70;x++){let y=t=='up'?x*x/60:-x*x/60;let px=150+x,py=100-y;if(x==-70)ctx.moveTo(px,py);else ctx.lineTo(px,py)}ctx.stroke();}
+function load(){if(i>=qs.length){end.style.display='block';final.textContent=`Você acertou ${p} de ${qs.length}!`;answers.innerHTML='';q.textContent='';graph.style.display='none';progress.style.width='100%';return;}
+let x=qs[i];status.textContent=`Nível: ${x.n} | Pontos: ${p}`;q.textContent=`${i+1}. ${x.q}`;progress.style.width=(i/qs.length*100)+'%';answers.innerHTML='';x.g?draw(x.g):graph.style.display='none';x.a.forEach((op,idx)=>{let b=document.createElement('button');b.textContent=op;b.onclick=()=>ans(idx);answers.appendChild(b);});}
+function ans(idx){let bs=document.querySelectorAll('#answers button');bs.forEach((b,j)=>{b.disabled=true;if(j==qs[i].c)b.className='correct';if(j==idx&&j!=qs[i].c)b.className='wrong';});if(idx==qs[i].c)p++;setTimeout(()=>{i++;load()},1000);}
+function start(){i=0;p=0;end.style.display='none';load();}
+start();
+</script></body></html>
